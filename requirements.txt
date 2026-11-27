@@ -1,0 +1,9 @@
+requests
+boto3
+duckdb
+pandas
+sqlalchemy>=2.0
+psycopg2-binary
+python-dotenv
+streamlit
+plotly
