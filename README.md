@@ -53,6 +53,8 @@ Comex Stat (2010 até o ano mais recente), armazena os arquivos brutos em um
 Data Lake S3, trata os dados com DuckDB, carrega em um PostgreSQL local e
 disponibiliza um dashboard em Streamlit.
 
+Foram incluídos apenas SH4 compostos integralmente pelo produto, até a primeira etapa de processamento agroindustrial. Para soja, isso abrange o complexo soja (grão, farelo e óleo). Para algodão, fios e tecidos (5204–5212) foram excluídos por pertencerem à cadeia têxtil e, em parte (5206, 5210–5212), conterem mistura com outras fibras, o que impediria atribuir o valor integralmente ao algodão.
+
 ### Arquitetura
 ```
 Comex Stat → Python (download) → S3 (bruto) → DuckDB (tratamento) → PostgreSQL → Streamlit
