@@ -14,6 +14,8 @@ DATABASE_URL = os.environ["DATABASE_URL"]
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA_DIR = RAIZ / "data" / "raw"
+CERT_INTERMEDIARIO = RAIZ / "certs" / "mdic_intermediario.pem"
+CA_BUNDLE = RAIZ / "data" / "ca_bundle.pem"
 
 URL_MUN = "https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/mun"
 URL_TAB = "https://balanca.mdic.gov.br/balanca/bd/tabelas"
