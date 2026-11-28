@@ -2,8 +2,14 @@ import os
 from datetime import date
 from pathlib import Path
 from dotenv import load_dotenv
+import logging
 
 load_dotenv()
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
 
 ANO_INICIAL = 2010
 ANO_ATUAL = date.today().year

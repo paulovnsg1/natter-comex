@@ -9,10 +9,6 @@ from config import (
     CERT_INTERMEDIARIO, CA_BUNDLE,
 )
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(message)s",
-)
 log = logging.getLogger(__name__)
 
 
