@@ -1,12 +1,26 @@
+"""
+Consultas que geram os números da seção "Principais leituras" do README.
+
+Roda direto no PostgreSQL (depois do etl.py) e imprime cada resultado.
+
+Uso: python analises/leituras.py
+"""
+
 import os
 import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-load_dotenv()
+load_dotenv()  # lê DATABASE_URL do .env
 engine = create_engine(os.environ["DATABASE_URL"])
-pd.set_option("display.width", 200)
+pd.set_option("display.width", 200)  # tabelas largas no terminal sem quebrar linha
 
+# Dicionário título -> SQL. Funções de janela usadas:
+# - SUM(SUM(vl_fob)) OVER (PARTITION BY produto): total de cada produto sem juntar as linhas,
+#   usado para calcular a porcentagem de cada país/UF dentro do produto;
+# - ROW_NUMBER() OVER (PARTITION BY produto ORDER BY ... DESC): numera do maior para o menor
+#   dentro de cada produto; "WHERE r <= 5" fica com o top 5.
+# Preço médio: FOB / peso * 1000 = US$ por tonelada; NULLIF evita divisão por zero.
 consultas = {
     "Exportação por produto e ano (US$ bi)": """
         SELECT f.ano, n.produto, ROUND(SUM(f.vl_fob) / 1e9, 2) AS fob_bi
@@ -45,6 +59,7 @@ consultas = {
         ORDER BY 1, 2""",
 }
 
+# Executa cada consulta e imprime o resultado como tabela
 for titulo, sql in consultas.items():
     print(f"\n=== {titulo} ===")
     print(pd.read_sql(sql, engine).to_string(index=False))

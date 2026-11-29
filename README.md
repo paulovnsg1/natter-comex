@@ -21,6 +21,20 @@ Comex Stat → Python → S3 (bruto) → DuckDB (tratamento) → PostgreSQL → 
 - PostgreSQL 16 (via Docker ou instalação local)
 - Credenciais AWS fornecidas pela Natter
 
+### Dependências
+
+Instaladas com `pip install -r requirements.txt`:
+
+| Biblioteca | Uso |
+|---|---|
+| `requests` e `certifi` | Download dos arquivos com verificação TLS |
+| `boto3` | Envio ao S3 |
+| `duckdb` | Leitura do S3 e tratamento |
+| `sqlalchemy` e `psycopg2-binary` | Criação das tabelas, carga e consultas no PostgreSQL |
+| `pandas` | Transferência dos dados entre DuckDB e PostgreSQL |
+| `streamlit` e `plotly` | Dashboard e gráficos |
+| `python-dotenv` | Leitura das variáveis do `.env` |
+
 ### Instalação
 
 ```bash
@@ -82,8 +96,6 @@ natter-estagio/
 - **Arquivos ausentes:** um 404 só é aceito para o ano corrente. Nos demais casos, o script é interrompido.
 - **Certificado TLS:** o servidor do MDIC não envia o certificado intermediário (`AC SERPRO AR46 OV TLS CA 2025`). Em vez de desativar a verificação, ele foi incluído em `certs/`.
 - **Validação:** `analises/explorar.py` confirma que não há municípios ou países sem cadastro nem chaves duplicadas. As tabelas mestres estão em Latin-1, e o `NCM_SH.csv` contém aspas fora do padrão CSV, tratadas com leitura não estrita.
-
-### Decisões de modelagem
 
 #### Produtos selecionados
 
